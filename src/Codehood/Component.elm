@@ -53,7 +53,20 @@ import Time
 
 
 {-| What the host page tells the component: today, where its assets are served from.
-Use it with [`Codehood.Asset.fromContext`](Codehood.Asset#fromContext).
+
+`element` hands it to `init` and `view` as their first argument. To get an
+[`Asset`](Codehood.Asset#Asset) for `img` or `image`, pass it to
+[`Codehood.Asset.fromContext`](Codehood.Asset#fromContext) with the path of the
+file inside the component:
+
+    view context model =
+        case Codehood.Asset.fromContext context "img/plot.png" of
+            Just asset ->
+                Codehood.Html.img [ Codehood.Html.Attributes.src asset ] []
+
+            Nothing ->
+                Codehood.Html.text "bad asset path"
+
 -}
 type alias Context =
     Internal.Context

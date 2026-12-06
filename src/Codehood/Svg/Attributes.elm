@@ -2,6 +2,7 @@ module Codehood.Svg.Attributes exposing
     ( Paint, noPaint, currentColor, color, refPaint, fill, stroke, stopColor, floodColor
     , clipPath, mask, filter, markerStart, markerMid, markerEnd, id
     , style
+    , role, ariaLabel, ariaHidden, ariaDescribedby, ariaLabelledby, focusable, tabindex
     , x, y, width, height, cx, cy, r, rx, ry, x1, y1, x2, y2, d, points, transform, viewBox, preserveAspectRatio, dx, dy, offset, textAnchor, dominantBaseline, fontSize, fontFamily, fontWeight, fontStyle, letterSpacing, textDecoration, opacity, fillOpacity, strokeOpacity, strokeWidth, strokeLinecap, strokeLinejoin, strokeDasharray, strokeDashoffset, strokeMiterlimit, fillRule, clipRule, visibility, display, pointerEvents, shapeRendering, overflow, stopOpacity, floodOpacity, gradientUnits, gradientTransform, spreadMethod, fx, fy, patternUnits, patternContentUnits, patternTransform, clipPathUnits, maskUnits, maskContentUnits, filterUnits, primitiveUnits, markerWidth, markerHeight, markerUnits, refX, refY, orient, stdDeviation, in_, in2, result, mode, operator, type_, values, k1, k2, k3, k4, colorInterpolationFilters, class
     )
 
@@ -36,6 +37,15 @@ animate an attribute.
 @docs style
 
 
+# Accessibility
+
+`ariaDescribedby` and `ariaLabelledby` take the [`Ref`](Codehood.Svg#Ref) of the
+element that describes or labels this one. Give that element the same `Ref`,
+with `id`.
+
+@docs role, ariaLabel, ariaHidden, ariaDescribedby, ariaLabelledby, focusable, tabindex
+
+
 # Geometry and presentation
 
 @docs x, y, width, height, cx, cy, r, rx, ry, x1, y1, x2, y2, d, points, transform, viewBox, preserveAspectRatio, dx, dy, offset, textAnchor, dominantBaseline, fontSize, fontFamily, fontWeight, fontStyle, letterSpacing, textDecoration, opacity, fillOpacity, strokeOpacity, strokeWidth, strokeLinecap, strokeLinejoin, strokeDasharray, strokeDashoffset, strokeMiterlimit, fillRule, clipRule, visibility, display, pointerEvents, shapeRendering, overflow, stopOpacity, floodOpacity, gradientUnits, gradientTransform, spreadMethod, fx, fy, patternUnits, patternContentUnits, patternTransform, clipPathUnits, maskUnits, maskContentUnits, filterUnits, primitiveUnits, markerWidth, markerHeight, markerUnits, refX, refY, orient, stdDeviation, in_, in2, result, mode, operator, type_, values, k1, k2, k3, k4, colorInterpolationFilters, class
@@ -45,6 +55,7 @@ animate an attribute.
 import Codehood.Html.Attributes as Attributes
 import Codehood.Style as Style
 import Codehood.Svg as CodehoodSvg exposing (Ref)
+import Html.Attributes
 import Svg
 import Svg.Attributes
 
@@ -179,6 +190,64 @@ markerEnd =
 id : Ref -> Svg.Attribute msg
 id target =
     Svg.Attributes.id (CodehoodSvg.refId target)
+
+
+{-| The ARIA `role` of an element.
+-}
+role : String -> Svg.Attribute msg
+role =
+    Html.Attributes.attribute "role"
+
+
+{-| The accessible name of an element (`aria-label`).
+-}
+ariaLabel : String -> Svg.Attribute msg
+ariaLabel =
+    Html.Attributes.attribute "aria-label"
+
+
+{-| Hide an element from assistive technology (`aria-hidden`).
+-}
+ariaHidden : Bool -> Svg.Attribute msg
+ariaHidden hide =
+    Html.Attributes.attribute "aria-hidden" (boolString hide)
+
+
+{-| The element that describes this one (`aria-describedby`).
+-}
+ariaDescribedby : Ref -> Svg.Attribute msg
+ariaDescribedby target =
+    Html.Attributes.attribute "aria-describedby" (CodehoodSvg.refId target)
+
+
+{-| The element that labels this one (`aria-labelledby`).
+-}
+ariaLabelledby : Ref -> Svg.Attribute msg
+ariaLabelledby target =
+    Html.Attributes.attribute "aria-labelledby" (CodehoodSvg.refId target)
+
+
+{-| Whether the element can receive focus in old browsers (`focusable`).
+-}
+focusable : Bool -> Svg.Attribute msg
+focusable can =
+    Html.Attributes.attribute "focusable" (boolString can)
+
+
+{-| The position of the element in the keyboard focus order (`tabindex`).
+-}
+tabindex : Int -> Svg.Attribute msg
+tabindex =
+    Html.Attributes.tabindex
+
+
+boolString : Bool -> String
+boolString b =
+    if b then
+        "true"
+
+    else
+        "false"
 
 
 {-| An inline style declaration. See [`Codehood.Style`](Codehood.Style).

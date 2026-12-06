@@ -4,7 +4,7 @@ module Codehood.Svg exposing
     , svg, g, defs, path, rect, circle, ellipse, line, polyline, polygon, text_, tspan, title, desc
     , linearGradient, radialGradient, stop, clipPath, mask, marker, pattern
     , filter, feGaussianBlur, feOffset, feBlend, feColorMatrix, feMerge, feMergeNode, feFlood, feComposite, feDropShadow, feImage
-    , use, image, foreignObject
+    , symbol, use, image, foreignObject
     )
 
 {-| The SVG elements a component may render.
@@ -45,7 +45,7 @@ from ever pointing at an external URL. `use` takes a `Ref` and `image` an
 
 # Reuse and embedding
 
-@docs use, image, foreignObject
+@docs symbol, use, image, foreignObject
 
 -}
 
@@ -329,6 +329,13 @@ pattern r attrs children =
 filter : Ref -> List (Svg.Attribute msg) -> List (Svg msg) -> Svg msg
 filter r attrs children =
     Svg.filter (withId r attrs) children
+
+
+{-| A `<symbol>`: a reusable graphic that [`use`](#use) draws through its [`Ref`](#Ref).
+-}
+symbol : Ref -> List (Svg.Attribute msg) -> List (Svg msg) -> Svg msg
+symbol r attrs children =
+    Svg.symbol (withId r attrs) children
 
 
 {-| A `<use>` that draws the element with the given [`Ref`](#Ref).

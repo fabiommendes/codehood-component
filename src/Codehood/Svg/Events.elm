@@ -10,9 +10,9 @@ elements, so it is safe to keep. There is no `onSubmit`, because there is no
 
 -}
 
-import Codehood.Html exposing (Attribute)
 import Html.Events
 import Json.Decode exposing (Decoder)
+import Svg exposing (Attribute)
 
 
 {-| A click.

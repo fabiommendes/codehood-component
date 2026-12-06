@@ -7,9 +7,11 @@ import Codehood.Internal.Context as Context
 import Codehood.Style as Style
 import Codehood.Svg as S
 import Codehood.Svg.Attributes as SA
+import Codehood.Svg.Events as SE
 import Codehood.Url as Url
 import Expect
 import Html.Attributes
+import Svg
 import Test exposing (Test, describe, test)
 import Test.Html.Query as Query
 import Test.Html.Selector as Selector
@@ -23,6 +25,7 @@ suite =
         , contextTests
         , styleTests
         , refTests
+        , accessibilityTests
         , renderTests
         ]
 
@@ -171,6 +174,81 @@ refTests =
                 S.refId (S.ref "x) ; fill:url(http://evil) \u{0000}\\")
                     |> String.all (\c -> (Char.isAlphaNum c && Char.toCode c < 128) || c == '_' || c == '-')
                     |> Expect.equal True
+        ]
+
+
+accessibilityTests : Test
+accessibilityTests =
+    let
+        hasAttr : String -> String -> Query.Single msg -> Expect.Expectation
+        hasAttr name val =
+            Query.has [ Selector.attribute (Html.Attributes.attribute name val) ]
+    in
+    describe "accessibility attributes"
+        [ test "html aria attributes" <|
+            \_ ->
+                H.div
+                    [ A.ariaLive A.Polite
+                    , A.ariaDescribedby "d"
+                    , A.ariaExpanded True
+                    , A.ariaPressed False
+                    , A.ariaValuenow 2.5
+                    , A.ariaValuemin 0
+                    , A.ariaValuemax 10
+                    ]
+                    []
+                    |> Query.fromHtml
+                    |> Expect.all
+                        [ hasAttr "aria-live" "polite"
+                        , hasAttr "aria-describedby" "d"
+                        , hasAttr "aria-expanded" "true"
+                        , hasAttr "aria-pressed" "false"
+                        , hasAttr "aria-valuenow" "2.5"
+                        , hasAttr "aria-valuemin" "0"
+                        , hasAttr "aria-valuemax" "10"
+                        ]
+        , test "ariaLive off and assertive" <|
+            \_ ->
+                Expect.all
+                    [ \_ -> H.div [ A.ariaLive A.Off ] [] |> Query.fromHtml |> hasAttr "aria-live" "off"
+                    , \_ -> H.div [ A.ariaLive A.Assertive ] [] |> Query.fromHtml |> hasAttr "aria-live" "assertive"
+                    ]
+                    ()
+        , test "svg aria attributes sanitize refs" <|
+            \_ ->
+                S.g
+                    [ SA.role "img"
+                    , SA.ariaLabel "plot"
+                    , SA.ariaHidden False
+                    , SA.ariaDescribedby (S.ref "a b")
+                    , SA.ariaLabelledby (S.ref "t)")
+                    , SA.focusable False
+                    , SA.tabindex 0
+                    ]
+                    []
+                    |> Query.fromHtml
+                    |> Expect.all
+                        [ hasAttr "role" "img"
+                        , hasAttr "aria-label" "plot"
+                        , hasAttr "aria-hidden" "false"
+                        , hasAttr "aria-describedby" "a_b"
+                        , hasAttr "aria-labelledby" "t_"
+                        , hasAttr "focusable" "false"
+                        , Query.has [ Selector.attribute (Html.Attributes.tabindex 0) ]
+                        ]
+        , test "symbol gets its id from the ref and use points at it" <|
+            \_ ->
+                S.symbol (S.ref "s1") [] []
+                    |> Query.fromHtml
+                    |> Query.has [ Selector.tag "symbol", Selector.id "s1" ]
+        , test "svg events produce svg attributes" <|
+            \_ ->
+                let
+                    attr : Svg.Attribute ()
+                    attr =
+                        SE.onClick ()
+                in
+                S.rect [ attr ] [] |> Query.fromHtml |> Query.has [ Selector.tag "rect" ]
         ]
 
 

@@ -1,5 +1,5 @@
 module Codehood.Html.Attributes exposing
-    ( class, classList, id, title, hidden, style, role, ariaLabel, ariaHidden
+    ( class, classList, id, title, hidden, style, role, ariaLabel, ariaHidden, Live(..), ariaLive, ariaDescribedby, ariaExpanded, ariaPressed, ariaValuenow, ariaValuemin, ariaValuemax
     , value, checked, selected, disabled, readonly, placeholder, InputType(..), type_, for
     , min, max, step, width, height, rows, cols, colspan, rowspan, tabindex, open_
     , alt, src, href
@@ -18,7 +18,7 @@ There is no `attribute`, `property`, `name`, `srcdoc`, `action`, `target`,
 
 # General
 
-@docs class, classList, id, title, hidden, style, role, ariaLabel, ariaHidden
+@docs class, classList, id, title, hidden, style, role, ariaLabel, ariaHidden, Live, ariaLive, ariaDescribedby, ariaExpanded, ariaPressed, ariaValuenow, ariaValuemin, ariaValuemax
 
 
 # Form controls
@@ -109,6 +109,84 @@ ariaHidden : Bool -> Attribute msg
 ariaHidden hide =
     Html.Attributes.attribute "aria-hidden"
         (if hide then
+            "true"
+
+         else
+            "false"
+        )
+
+
+{-| How eagerly a screen reader announces changes in a region (`aria-live`).
+-}
+type Live
+    = Off
+    | Polite
+    | Assertive
+
+
+{-| Announce changes in a region (`aria-live`).
+-}
+ariaLive : Live -> Attribute msg
+ariaLive live =
+    Html.Attributes.attribute "aria-live"
+        (case live of
+            Off ->
+                "off"
+
+            Polite ->
+                "polite"
+
+            Assertive ->
+                "assertive"
+        )
+
+
+{-| The id of the element that describes this one (`aria-describedby`).
+-}
+ariaDescribedby : String -> Attribute msg
+ariaDescribedby =
+    Html.Attributes.attribute "aria-describedby"
+
+
+{-| Whether the element it controls is expanded (`aria-expanded`).
+-}
+ariaExpanded : Bool -> Attribute msg
+ariaExpanded =
+    boolAttribute "aria-expanded"
+
+
+{-| Whether a toggle button is pressed (`aria-pressed`).
+-}
+ariaPressed : Bool -> Attribute msg
+ariaPressed =
+    boolAttribute "aria-pressed"
+
+
+{-| The current value of a range widget (`aria-valuenow`).
+-}
+ariaValuenow : Float -> Attribute msg
+ariaValuenow n =
+    Html.Attributes.attribute "aria-valuenow" (String.fromFloat n)
+
+
+{-| The minimum value of a range widget (`aria-valuemin`).
+-}
+ariaValuemin : Float -> Attribute msg
+ariaValuemin n =
+    Html.Attributes.attribute "aria-valuemin" (String.fromFloat n)
+
+
+{-| The maximum value of a range widget (`aria-valuemax`).
+-}
+ariaValuemax : Float -> Attribute msg
+ariaValuemax n =
+    Html.Attributes.attribute "aria-valuemax" (String.fromFloat n)
+
+
+boolAttribute : String -> Bool -> Attribute msg
+boolAttribute name b =
+    Html.Attributes.attribute name
+        (if b then
             "true"
 
          else

@@ -2,7 +2,7 @@ module Codehood.Asset exposing (Asset, fromContext, toUrl, isValidName)
 
 {-| A file the component ships with, such as an image.
 
-An `Asset` is built from a [`Context`](Codehood.Component#Context), which knows
+An `Asset` is built with [`fromContext`](#fromContext) from the [`Context`](Codehood.Component#Context) that `element` passes to `init` and `view`, which knows
 where the host page serves the component's files from. `img` and `image` accept
 only an `Asset`, so a component cannot load an arbitrary URL.
 
