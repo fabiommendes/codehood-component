@@ -13,6 +13,7 @@
         "Codehood.Svg.Attributes",
         "Codehood.Svg.Events",
         "Codehood.Style",
+        "Codehood.Ui",
         "Codehood.Url",
         "Codehood.Asset"
     ],

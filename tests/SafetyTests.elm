@@ -141,11 +141,11 @@ styleTests =
     let
         safe : List String
         safe =
-            [ "12px", "red", "#336", "#FF00ff", "rgb(1, 2, 3)", "rgba(0,0,0,.5)", "calc(100% - 4px)", "1.5em", "0 0 4px #333", "bold", "translate(10px, 20px) rotate(3deg)", "Times New Roman, serif", "var(--x)", "blur(2px)", "10px !important", "1/2" ]
+            [ "12px", "red", "#336", "#FF00ff", "rgb(1, 2, 3)", "rgba(0,0,0,.5)", "calc(100% - 4px)", "1.5em", "0 0 4px #333", "bold", "translate(10px, 20px) rotate(3deg)", "Times New Roman, serif", "blur(2px)", "10px !important", "1/2" ]
 
         unsafe : List String
         unsafe =
-            [ "", "   ", "url(http://evil/x.png)", "URL(x)", "u r l(x)", "url (x)", "image-set(x)", "-webkit-image-set(x)", "expression(alert(1))", "EXPRESSION(1)", "red; background: blue", "red}", "{x", "\\75rl(x)", "u\\72l(x)", "@import 'x'", "javascript:alert(1)", "element(#x)", "cross-fade(a, b)", "paint(x)", "'a'", "\"a\"", "a:b", "red/**/", "<x>", "x\u{0000}", "é", String.repeat 201 "a", "-moz-binding", "behavior" ]
+            [ "", "   ", "url(http://evil/x.png)", "URL(x)", "u r l(x)", "url (x)", "image-set(x)", "-webkit-image-set(x)", "expression(alert(1))", "EXPRESSION(1)", "red; background: blue", "red}", "{x", "\\75rl(x)", "u\\72l(x)", "@import 'x'", "javascript:alert(1)", "element(#x)", "cross-fade(a, b)", "paint(x)", "'a'", "\"a\"", "a:b", "red/**/", "<x>", "x\u{0000}", "é", String.repeat 201 "a", "-moz-binding", "behavior", "var(--x)", "VAR (--x)", "1px solid var(--color-primary)" ]
     in
     describe "Style"
         [ describe "isSafeValue accepts" (List.map (\s -> test s (\_ -> Style.isSafeValue s |> Expect.equal True)) safe)

@@ -2,7 +2,7 @@
 
 The `codehood/component` Elm package: the API instructors use to write
 interactive components for Codehood (`Codehood.Component`, `Codehood.Html`,
-`Codehood.Svg`, `Codehood.Http`, `Codehood.Asset`).
+`Codehood.Svg`, `Codehood.Http`, `Codehood.Asset`, `Codehood.Ui`).
 
 The package is the security boundary for instructor code. `Codehood.Html` and
 `Codehood.Svg` expose an allowlist of typed elements and attributes; nothing

@@ -1,5 +1,5 @@
 module Codehood.Svg.Attributes exposing
-    ( Paint, noPaint, currentColor, color, refPaint, fill, stroke, stopColor, floodColor
+    ( Paint, noPaint, currentColor, color, themeColor, refPaint, fill, stroke, stopColor, floodColor
     , clipPath, mask, filter, markerStart, markerMid, markerEnd, id
     , style
     , role, ariaLabel, ariaHidden, ariaDescribedby, ariaLabelledby, focusable, tabindex
@@ -24,7 +24,7 @@ animate an attribute.
 
 # Paint
 
-@docs Paint, noPaint, currentColor, color, refPaint, fill, stroke, stopColor, floodColor
+@docs Paint, noPaint, currentColor, color, themeColor, refPaint, fill, stroke, stopColor, floodColor
 
 
 # References
@@ -92,6 +92,13 @@ color value =
 
     else
         noPaint
+
+
+{-| Paint with a color of the page theme.
+-}
+themeColor : Style.Token -> Paint
+themeColor token =
+    Paint (Style.tokenVar token)
 
 
 {-| Paint with a gradient or pattern.

@@ -14,9 +14,15 @@ component can render goes through an allowlist.
 | `Codehood.Component` | `element`, the program, and animation and resize subscriptions |
 | `Codehood.Html`, `.Attributes`, `.Events` | A fixed set of HTML elements, attributes and events |
 | `Codehood.Svg`, `.Attributes`, `.Events` | A fixed set of SVG elements, attributes and events |
-| `Codehood.Style` | Inline styles with typed properties and checked values |
+| `Codehood.Style` | Inline styles with typed properties and checked values, and the colors of the page theme as `Token`s |
+| `Codehood.Ui` | Buttons, selects, sliders, toggles, cards and more, in the look of Codehood, from typed options |
 | `Codehood.Url` | A validated `http(s)` URL, the only thing `href` accepts |
 | `Codehood.Asset` | A file shipped with the component, the only thing `img` accepts |
+
+`Codehood.Ui` generates the classes of a stylesheet that the page serves and the
+component adopts, so no class name is written as text. Colors come from the theme
+of the page, light or dark. `Style.themed` and `Svg.Attributes.themeColor` take the
+same colors; a free `var(...)` is refused.
 
 What is deliberately missing: `node`, `attribute`, `property`, `iframe`,
 `script`, `style`, `link`, `meta`, `base`, `form`, `object`, `embed`, SVG

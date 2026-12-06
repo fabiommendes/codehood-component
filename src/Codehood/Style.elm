@@ -1,4 +1,4 @@
-module Codehood.Style exposing (Property(..), style, isSafeValue)
+module Codehood.Style exposing (Property(..), style, Token(..), themed, tokenVar, isSafeValue)
 
 {-| Typed inline styles.
 
@@ -7,7 +7,21 @@ neither load a resource (`url(...)`, `image-set(...)`) nor smuggle in another
 declaration. Colors and sizes are plain strings such as `"#336"`, `"12px"`,
 `"rgb(1, 2, 3)"` or `"calc(100% - 4px)"`.
 
-@docs Property, style, isSafeValue
+There is no free `var(...)`: the colors and radii of the page theme come as
+[`Token`](#Token)s, so a component follows the light and dark themes of the
+page without being able to read any other custom property.
+
+@docs Property, style
+
+
+# Theme
+
+@docs Token, themed, tokenVar
+
+
+# Checking values
+
+@docs isSafeValue
 
 -}
 
@@ -116,12 +130,139 @@ style property value =
         Html.Attributes.class ""
 
 
+{-| A color or radius of the page theme.
+
+The `...Content` colors are the ones to use for text on top of the plain color:
+`PrimaryContent` on `Primary`, `BaseContent` on `Base100`, `Base200` and
+`Base300`.
+
+-}
+type Token
+    = Primary
+    | PrimaryContent
+    | Secondary
+    | SecondaryContent
+    | Accent
+    | AccentContent
+    | Neutral
+    | NeutralContent
+    | Base100
+    | Base200
+    | Base300
+    | BaseContent
+    | Info
+    | InfoContent
+    | Success
+    | SuccessContent
+    | Warning
+    | WarningContent
+    | Error
+    | ErrorContent
+    | RadiusField
+    | RadiusBox
+    | RadiusSelector
+
+
+{-| An inline style whose value is a theme token.
+
+    themed BackgroundColor Base200
+
+-}
+themed : Property -> Token -> Attribute msg
+themed property token =
+    Html.Attributes.style (propertyName property) (tokenVar token)
+
+
+{-| The CSS value of a token, `var(--color-primary)` for `Primary`.
+
+It is meant for [`Codehood.Svg.Attributes.themeColor`](Codehood.Svg.Attributes#themeColor).
+[`isSafeValue`](#isSafeValue) refuses it, so it cannot be put in a free-form value.
+
+-}
+tokenVar : Token -> String
+tokenVar token =
+    "var(--" ++ tokenName token ++ ")"
+
+
+tokenName : Token -> String
+tokenName token =
+    case token of
+        Primary ->
+            "color-primary"
+
+        PrimaryContent ->
+            "color-primary-content"
+
+        Secondary ->
+            "color-secondary"
+
+        SecondaryContent ->
+            "color-secondary-content"
+
+        Accent ->
+            "color-accent"
+
+        AccentContent ->
+            "color-accent-content"
+
+        Neutral ->
+            "color-neutral"
+
+        NeutralContent ->
+            "color-neutral-content"
+
+        Base100 ->
+            "color-base-100"
+
+        Base200 ->
+            "color-base-200"
+
+        Base300 ->
+            "color-base-300"
+
+        BaseContent ->
+            "color-base-content"
+
+        Info ->
+            "color-info"
+
+        InfoContent ->
+            "color-info-content"
+
+        Success ->
+            "color-success"
+
+        SuccessContent ->
+            "color-success-content"
+
+        Warning ->
+            "color-warning"
+
+        WarningContent ->
+            "color-warning-content"
+
+        Error ->
+            "color-error"
+
+        ErrorContent ->
+            "color-error-content"
+
+        RadiusField ->
+            "radius-field"
+
+        RadiusBox ->
+            "radius-box"
+
+        RadiusSelector ->
+            "radius-selector"
+
+
 {-| Whether a CSS value is safe to apply.
 
 A safe value is non-empty, at most 200 characters, and made only of ASCII
 letters, digits, spaces and `# % . , ( ) + - _ / * !`. It must not contain a
 comment opener, nor any of `url`, `image`, `expression`, `element(`,
-`cross-fade`, `paint(`, `src(`, `javascript`, `behavior` or `binding` (ignoring
+`cross-fade`, `paint(`, `src(`, `var(`, `javascript`, `behavior` or `binding` (ignoring
 case and spaces). Backslashes, `@`, `;`, `:`, braces and quotes never pass.
 
     isSafeValue "12px" --> True
@@ -148,7 +289,7 @@ isSafeValue value =
 -}
 forbiddenWords : List String
 forbiddenWords =
-    [ "url", "image", "expression", "element(", "cross-fade", "paint(", "src(", "javascript", "behavior", "binding" ]
+    [ "url", "image", "expression", "element(", "cross-fade", "paint(", "src(", "var(", "javascript", "behavior", "binding" ]
 
 
 isValueChar : Char -> Bool
