@@ -1,6 +1,6 @@
 # codehood-elm
 
-The `codehood/component` Elm package: the API instructors use to write
+The `fabiommendes/codehood-component` Elm package: the API instructors use to write
 interactive components for Codehood (`Codehood.Component`, `Codehood.Html`,
 `Codehood.Svg`, `Codehood.Http`, `Codehood.Asset`, `Codehood.Ui`).
 

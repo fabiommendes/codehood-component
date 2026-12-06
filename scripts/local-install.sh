@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Install this package into a private ELM_HOME so the official compiler can use
-# it as `codehood/component 1.0.0` without publishing it.
+# it as `fabiommendes/codehood-component 1.0.0` without publishing it.
 #
 #   scripts/local-install.sh           # (re)install into tmp/elm-home
 #   scripts/local-install.sh --check   # also compile fixtures/app and check
@@ -14,7 +14,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 elm_home="${ELM_HOME_LOCAL:-$root/tmp/elm-home}"
 real_home="${REAL_ELM_HOME:-$HOME/.elm}"
 version="$(sed -n 's/.*"version": "\(.*\)".*/\1/p' "$root/elm.json")"
-name="codehood/component"
+name="fabiommendes/codehood-component"
 pkgs="$elm_home/0.19.2/packages"
 
 mkdir -p "$pkgs"

@@ -1,4 +1,4 @@
-# codehood/component
+# fabiommendes/codehood-component
 
 The API for writing interactive components for [Codehood](https://codehood.dev)
 pages in Elm.
@@ -61,7 +61,7 @@ scripts/local-install.sh --check   # install into tmp/elm-home, compile fixtures
 ```
 
 `scripts/local-install.sh` lets the official compiler resolve
-`codehood/component` without publishing it: it builds a private `ELM_HOME` in
+`fabiommendes/codehood-component` without publishing it: it builds a private `ELM_HOME` in
 `tmp/elm-home`. Run Elm with `ELM_HOME=tmp/elm-home` to use it.
 
 License: BSD-3-Clause.

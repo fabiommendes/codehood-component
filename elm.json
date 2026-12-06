@@ -1,6 +1,6 @@
 {
     "type": "package",
-    "name": "codehood/component",
+    "name": "fabiommendes/codehood-component",
     "summary": "Safe HTML and SVG for interactive Codehood components",
     "license": "BSD-3-Clause",
     "version": "1.0.0",
